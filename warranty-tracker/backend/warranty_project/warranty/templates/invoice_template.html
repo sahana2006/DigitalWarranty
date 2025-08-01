@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #000;
+      padding: 40px;
+    }
+
+    .certificate-box {
+      border: 1px solid #ccc;
+      padding: 30px;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 24px;
+      color: #0a59a3;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      border-top: 1px solid #0a59a3;
+      border-bottom: 1px solid #0a59a3;
+      padding: 8px 0;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    .info-table td {
+      padding: 6px 10px;
+      vertical-align: top;
+    }
+
+    .info-table td.label {
+      width: 40%;
+      font-weight: bold;
+    }
+
+    .footer-line {
+      border-top: 1px solid #ccc;
+      margin-top: 30px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate-box">
+    <div class="logo">{{ warranty.brand }}</div>
+    <div class="title">PRODUCT WARRANTY CERTIFICATE</div>
+
+    <table class="info-table">
+      <tr><td class="label">Product:</td><td>: {{ warranty.product_name }}</td></tr>
+      <tr><td class="label">Brand:</td><td>: {{ warranty.brand }}</td></tr>
+      <tr><td class="label">Serial Number:</td><td>: {{ warranty.serial_number|default:"N/A" }}</td></tr>
+      <tr><td class="label">Purchase Date:</td><td>: {{ warranty.purchase_date }}</td></tr>
+      <tr><td class="label">Expiry Date:</td><td>: {{ warranty.expiry_date }}</td></tr>
+      <tr><td class="label">User:</td><td>: {{ user.username }}</td></tr>
+    </table>
+    
+    <div style="text-align: center; margin-top: 30px;">
+      <p style="margin-bottom: 8px; font-weight: bold; color: #444;">Scan this QR for Warranty Details</p>
+      <img src="data:image/png;base64,{{ qr_code }}" width="120" style="border: 1px solid #aaa; padding: 5px;" />
+    </div>
+    
+<div class="footer-line"></div>
+    <div class="footer">
+      &copy; {{ today.year }} Warranty App. All rights reserved.
+    </div>
+  </div>
+</body>
+</html>
